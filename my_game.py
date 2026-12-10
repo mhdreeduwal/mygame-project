@@ -7,7 +7,7 @@ import time #จับเวลาถอยหลังของเกม
 
 WIDTH = 600  # ความกว้างหน้าจอ
 HEIGHT = 400 # ความสูงหน้าจอ
-player = Actor('zabiq', (WIDTH // 2, HEIGHT - 50))
+player = Actor('alien', (WIDTH // 2, HEIGHT - 50))
 coins = Actor('coins', (WIDTH // 2, 0+50))
 score = 0 #คะแนนเริ่มต้นเป็น ศูนย์
 lives = 5    #พลังชีวิต เริ่มต้นเป็น 5
@@ -68,7 +68,7 @@ def update(): #ฟังก์ชันสำหรับอัปเดตส�
             sounds.misscoin.play() 
         #ตรวจสอบว่าเก็บเหรียญได้หรือไม่
         if player.colliderect(coins): 
-            score +=1
+            score +=2
             coins.x = random.randint(50, WIDTH-50)
             coins.y = 50
             sounds.getcoin.play()
